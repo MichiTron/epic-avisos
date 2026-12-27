@@ -1,0 +1,20 @@
+name: Juegos gratis de Epic
+
+on:
+  schedule:
+    # Hora UTC. Epic publica a las 15:00 o 16:00; las demás cubren retrasos y fallos de GitHub.
+    - cron: "10 15,16,18,21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 avisar.py test && python3 avisar.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
